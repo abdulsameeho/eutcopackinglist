@@ -2,24 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EUTCO Logistics | Packing List Manager</title>
+<title>EUTCO Logistics</title>
 <link rel="stylesheet" href="styles.css">
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 </head>
 <body>
-<header class="topbar"><div class="brand"><span class="brandmark">E</span><div><b>EUTCO Logistics</b><small>Warehouse packing list manager</small></div></div>
-<div class="top-actions"><span id="syncState" class="sync">Not connected</span><button class="light" id="newBtn">＋ New packing list</button><button class="light" id="listBtn">Packing lists</button><button class="primary" id="printBtn">Print / PDF</button></div></header>
+<header class="topbar"><div class="brand"><span class="brandmark">E</span><div><b>EUTCO Logistics</b><small>Warehouse packing</small></div></div>
+<div class="top-actions"><span id="syncState" class="sync">Not connected</span><button class="light" id="newBtn">＋ New packing list</button><button class="light" id="listBtn">View Packing list</button><button class="primary" id="printBtn">Print / PDF</button></div></header>
 <main class="wrap">
-<section id="authPanel" class="panel auth"><h2>Connect your workspace</h2><p>Sign in with the same account on your laptop and mobile to access the same packing lists.</p>
+<section id="authPanel" class="panel auth">
 <div class="grid two"><label>Email<input id="email" type="email" autocomplete="username" placeholder="you@company.com"></label><label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label></div>
-<div class="actions"><button class="primary" id="loginBtn">Sign in</button><button class="secondary" id="registerBtn">Create account</button></div><p class="hint" id="authMessage">First configure Firebase in app.js (steps in README).</p></section>
+<div class="actions"><button class="primary" id="loginBtn">Sign in</button><button class="secondary" id="registerBtn">Create account</button></div><p class="hint" id="authMessage"></section>
 <section id="workspace" hidden>
-<div class="viewbar"><div><h1 id="viewTitle">Packing lists</h1><p id="viewSub">Saved records in your cloud workspace</p></div><div class="actions"><button class="secondary" id="logoutBtn">Sign out</button></div></div>
+<div class="viewbar"><div><h1 id="viewTitle">Packing lists</h1><p id="viewSub">Saved records</p></div><div class="actions"><button class="secondary" id="logoutBtn">Sign out</button></div></div>
 <section id="listView" class="panel"><div class="panelhead"><h2>Saved packing lists</h2><div class="actions"><button class="secondary" id="importBtn">Import old backup</button><input id="importFile" type="file" accept="application/json,.json" hidden><input id="listSearch" placeholder="Search list number, customer or BOE…"></div></div><div id="listRows" class="listrows"><p class="empty">Loading your lists…</p></div></section>
 <section id="editorView" hidden>
-<div class="editorhead"><div><h2 id="editorHeading">New packing list</h2><p>Changes are saved to your cloud account when you press Save.</p></div></div>
+<div class="editorhead"><div><h2 id="editorHeading">New packing list</h2></div></div>
 <div class="stats"><div><small>PACKING LIST NO.</small><b id="statNo">—</b></div><div><small>MODELS</small><b id="statModels">0</b></div><div><small>PACKAGES</small><b id="statPackages">0</b></div><div><small>TOTAL QTY</small><b id="statQty">0</b></div></div>
 <section class="panel"><div class="panelhead"><h2>01 · Shipment information</h2></div><div class="grid four pad">
 <label>Packing list number<input id="listNo" readonly></label><label>Date<input id="listDate" type="date"></label>
